@@ -64,9 +64,16 @@
       border: 1px solid rgba(255, 255, 255, 0.35);
     }
 
-    /* Soft Editorial Atmospheric Haze on Hero Visual (Subtle, Crisp Visibility on Mobile & Desktop) */
+    /* Soft Editorial Atmospheric Haze + Subtle Moody Tint on Mobile Hero */
     .hero-soft-veil {
-      background: radial-gradient(circle at 30% 45%, rgba(18, 22, 18, 0.05) 0%, rgba(18, 22, 18, 0.18) 100%);
+      background: linear-gradient(180deg, rgba(10, 10, 9, 0.22) 0%, rgba(10, 10, 9, 0.16) 55%, rgba(10, 10, 9, 0.32) 100%);
+    }
+    @media (min-width: 1024px) {
+      .hero-soft-veil {
+        background: radial-gradient(circle at 50% 45%, rgba(18, 22, 18, 0.04) 0%, rgba(18, 22, 18, 0.16) 100%);
+        backdrop-filter: blur(1.4px);
+        -webkit-backdrop-filter: blur(1.4px);
+      }
     }
 
     /* Staggered Card Entrance in Mobile Hero */
@@ -338,26 +345,26 @@
     <div id="heroSliderViewport" class="relative w-full h-[46vh] sm:h-[54vh] lg:absolute lg:inset-0 lg:h-full overflow-hidden bg-brandDark">
       <div id="heroSlideTrack" class="flex w-full h-full transition-transform duration-700 ease-out">
         <!-- Slide 1: Local banner1.jpg (Open Luxury Balcony Lounge Overlooking Lush Green Hills) -->
-        <div class="w-full h-full shrink-0 relative">
+        <div class="w-full h-full shrink-0 relative overflow-hidden">
           <img
             src="./banner1.jpg"
             alt="Krisala Riverfront Wakad — Luxury Balcony Overlooking Lush Green Canopy"
             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=90';"
-            class="w-full h-full object-cover hero-bg-zoom"
+            class="w-full h-full object-cover hero-bg-zoom lg:blur-[1.4px] lg:scale-[1.03]"
           />
         </div>
         <!-- Slide 2: Local banner2.jpg (Twilight Resort Infinity Pool & Palm Sanctuary) -->
-        <div class="w-full h-full shrink-0 relative">
+        <div class="w-full h-full shrink-0 relative overflow-hidden">
           <img
             src="./banner2.jpg"
             alt="Krisala Riverfront Wakad — Twilight Infinity Pool & Landscaped Gardens"
             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=2200&q=90';"
-            class="w-full h-full object-cover hero-bg-zoom"
+            class="w-full h-full object-cover hero-bg-zoom lg:blur-[1.4px] lg:scale-[1.03]"
           />
         </div>
       </div>
 
-      <!-- Subtle Soft-Focus Atmospheric Veil (Both Mobile & Desktop) -->
+      <!-- Subtle Soft-Focus Atmospheric Veil (Moody Blackish in Mobile, Soft Radial on Desktop) -->
       <div class="absolute inset-0 hero-soft-veil pointer-events-none"></div>
       <div class="hidden lg:block absolute inset-0 bg-gradient-to-r from-black/45 via-black/20 to-transparent pointer-events-none"></div>
       <div class="hidden lg:block absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/25 pointer-events-none"></div>
@@ -366,14 +373,14 @@
       <button
         onclick="prevHeroSlide()"
         aria-label="Previous Visual"
-        class="flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/35 lg:bg-black/35 hover:bg-black/65 backdrop-blur-md border border-white/40 text-white items-center justify-center transition-all text-lg"
+        class="flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/40 lg:bg-black/35 hover:bg-black/65 backdrop-blur-md border border-white/40 text-white items-center justify-center transition-all text-lg"
       >
         ‹
       </button>
       <button
         onclick="nextHeroSlide()"
         aria-label="Next Visual"
-        class="flex absolute right-4 lg:right-14 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/35 lg:bg-black/35 hover:bg-black/65 backdrop-blur-md border border-white/40 text-white items-center justify-center transition-all text-lg"
+        class="flex absolute right-4 lg:right-14 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/40 lg:bg-black/35 hover:bg-black/65 backdrop-blur-md border border-white/40 text-white items-center justify-center transition-all text-lg"
       >
         ›
       </button>
