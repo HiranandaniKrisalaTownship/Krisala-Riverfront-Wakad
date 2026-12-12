@@ -194,6 +194,14 @@
       writing-mode: vertical-rl;
       transform: rotate(180deg);
     }
+    #desktopVerticalTabs {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+    #desktopVerticalTabs.tabs-hidden {
+      transform: translate(110%, -50%);
+      opacity: 0;
+      pointer-events: none;
+    }
 
     /* Floating Bottom-Center Pill Sticky Dock (Both Mobile & Desktop) */
     @keyframes goldGlowPulse {
@@ -318,7 +326,7 @@
   </aside>
 
   <!-- Desktop Right-Edge Vertical Tabs -->
-  <div class="hidden lg:flex flex-col fixed right-0 top-1/2 -translate-y-1/2 z-40 shadow-2xl rounded-l-xl overflow-hidden border-y border-l border-lux">
+  <div id="desktopVerticalTabs" class="hidden lg:flex flex-col fixed right-0 top-1/2 -translate-y-1/2 z-40 shadow-2xl rounded-l-xl overflow-hidden border-y border-l border-lux">
     <button
       onclick="openEnquiryModal('Enquire Now', 'Register for priority access, floor plans & exclusive launch offers at Krisala Riverfront Wakad.')"
       class="pill-gold py-5 px-2.5 text-[10px] font-extrabold uppercase tracking-[0.22em] vertical-tab-text cursor-pointer"
@@ -1408,6 +1416,7 @@
       // Header scroll transition + Floating bottom dock entrance
       const header = document.getElementById('mainHeader');
       const mobileDockCard = document.querySelector('.lodha-mobile-dock');
+      const desktopVerticalTabs = document.getElementById('desktopVerticalTabs');
       function updateHeaderStyle() {
         if (header) {
           if (window.scrollY > 40) {
@@ -1416,12 +1425,12 @@
             header.classList.remove('header-scrolled');
           }
         }
+        const showFloatingDock = window.scrollY > 140;
         if (mobileDockCard) {
-          if (window.scrollY > 140) {
-            mobileDockCard.classList.remove('dock-hidden');
-          } else {
-            mobileDockCard.classList.add('dock-hidden');
-          }
+          mobileDockCard.classList.toggle('dock-hidden', !showFloatingDock);
+        }
+        if (desktopVerticalTabs) {
+          desktopVerticalTabs.classList.toggle('tabs-hidden', showFloatingDock);
         }
       }
       window.addEventListener('scroll', updateHeaderStyle, { passive: true });
